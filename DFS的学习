@@ -6,7 +6,7 @@ void(int dep){
         for(int i=1;i<=n;i++)cout<<a[i];
   return ;
   for(int i=dep;i<=n;i++){
-        vis[i]=1;
+        vis[i]=1;                //vis主要作用就是去判断这个数是否重复使用，在全排列中，数是不允许重复使用的，而其他三个不一样
         a[dep]=i;
         dfs(dep+1);
         vis[i]=0;
@@ -20,11 +20,11 @@ int main(void){
   dfs(1);
   return0；
 }
-组合的改变:
+选数:
 int n,k,ans=0,a[25];
-bool isPrime(int sum){
+bool isPrime(int sum){              //判断是否为素数
     if(sum<2)return false;
-    if(sum%2==0)return false;
+    if(sum%2==0)return false;       //去掉偶数的判断，只判断奇数，减少时长
     for(int i=3;i*i<=sum;i++)
           if(sum%i==0)return false;
   return true;
@@ -34,7 +34,7 @@ void dfs(int dep,int start,int sum){
     if(dep==k)
         if(isPrime(sum))ans++;
     return ;
-    for(int i=start;i<=n;i++)dfs(dep+1,i+1,sum+=a[i]);
+    for(int i=start;i<=n;i++)dfs(dep+1,i+1,sum+=a[i]);          //不需要vis去判断，因为i本身就会去判断一个数是否重复使用
 }
 int main(void){
   cin>>n>>k;
@@ -42,4 +42,48 @@ int main(void){
   dfs(0,1,0)；
   cout<<ans<<endl;
   return 0;
+}
+组合的输出：
+int n,r,a[25];
+void dfs(int dep,int start){
+    if(dep==r+1){
+        for(int i=1;i<=r;i++)cout<<setw(3)<<a[i];
+        cout<<'\n';
+        return ;
+    }
+    for(int i=1;i<=n;i++){
+        a[dep]=i;
+        dfs(dep+1,i+1);                     //这里同上，i本身就会去判断一个数是否重复使用，因为下一个i是由上一个i+1得到的
+      }
+}
+int main(void){
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+    cin>>n>>r;
+    dfs(1,1);
+    return 0;
+}
+拆分问题：
+int n,rest,a[10];
+void dfs(int dep,int start,int rest){
+    if(rest==n){
+        if(dep==2)return ;
+        for(int i=1;i<dep;i++){
+            if(i.1)cout<<"+";
+            cout<<a[i];
+        }
+        cout<<'\n';
+        return ;
+      }
+    for(int i=start;i<=n-rest;i++){
+        a[dep]=i;
+        dfs(dep+1,i,rest+a[dep]);            //这里的数值是可以重复使用的，所以传值时用i
+      }
+}
+int main(void){
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+    cin>>n;
+    dfs(1,1,0);
+    return 0;
 }

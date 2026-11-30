@@ -87,3 +87,34 @@ int main(void){
     dfs(1,1,0);
     return 0;
 }
+八皇后：
+int n,ans,a[15];                            //数组a的下标表示被填写的行，所存的数值表示被填写的列
+bool col[30],dg1[30],dg2[30];               //分别表示列，主副对角线，进行标记。这里的对角线的下标代表的是一整条对角线，所以在表示下表示，只用一个数表示一条
+void dfs(int dep){
+    if(dep>n){
+        ans++;
+        if(ans<=3){
+            for(int i=1;i<=n;i++){
+                if(i>1)cout<<' ';
+                cout<<a[i];
+            }
+            cout<<'\n';
+        }
+    return ;
+}
+for(int i=1;i<=n;i++){
+    if(col[i]||dg1[dep+i]\\dg2[dep-i+n])continue;       //dep与i的和或差是定值，这样表达对角线更方便，以及要注意下标不能是负数，所以加上了n
+    a[dep]=i;
+    col[i]=dg1[dep+i]=dg2[dep-i+n]=ture;
+    dfs(dep+1);
+    col[i]=dg1[dep+i]=dg2[dep-i+n]=false;
+    }
+}
+int main(void){
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+    cin>>n;
+    dfs(1);
+    cout<<ans<<'\n';
+    return 0;
+}

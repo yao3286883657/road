@@ -1,0 +1,65 @@
+第40次cspT2：
+    主要是在理解题目以及在处理二进制转换时出了很多问题：
+#include <bits/stdc++.h>;
+using namespace std;
+int n,m;
+int k[1005],arr[512],inv[512];
+//函数f的处理
+int f(int x,int k){                    
+    return ((x*x+k*k)%8)^k;
+}
+void func(int x){
+    int a=0,b=0,c=0,t=1;
+    for(int i=0;i<=2;i++){
+        c+=((x>>i)&1)*t;
+        b+=((x>>(i+3))&1)*t;
+        a+=((x>>(i+6))&1)*t;
+        t*=2;
+    }
+    for(int i=1;i<=m;i++){
+        int a1=b;
+        int b1=c^f(b,k[i]);
+        int c1=a^f(c,k[i]);
+        a=a1;
+        b=b1;
+        c=c1;
+    }
+    arr[x]=a*64+b*8+c;
+}
+int main(void){
+    cin>>n>>m;
+    for(inti=0;i<m;i++)cin>>k[i];
+    for(int i=0;i<512;i++){
+        func(i);
+        inv[arr[i]]=i;
+    }
+    for(int i=1;i<=n;i++){
+        int x;
+        cin>>x;
+        cout<<inv[x]<<'\n';
+    }
+return 0;
+}
+这种方法是先用枚举去得到每一个原始值所对映射的值，然后用表格去记录，是从输出逆推输入的暴力法；
+当然有逆推肯定有正推：
+在变换函数那可以改变：
+int decode(int x){
+    int a=0,b=0,c=0,t=1;
+    for(int i=0;i<=2;i++){
+        a+=((x>>(i+6))&1)*t;
+        b+=((x>>(i+3))&1)*t;
+        c+=((x>>i)&1)*t;
+        t*=2;
+    }
+    for(in i=1;i<=m;i++){
+        int b1=a;
+        int c1=b^f(b1,k[i]);
+        int a1=c^f(c1,k[i]);
+        a=a1;b=b1;c=c1;
+    }
+    return a*64+b*8+c;
+}        //这种在不限时的情况或者要处理的项数比较小的时候才可以，不然很可能会TLE;
+当然页可以仿照最开始打表的方法进行逆推打表，让逆推对应的值被记录下来;
+主要改变是:
+      inv[i]=decode(i);
+后续就和第一版一样了。

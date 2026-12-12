@@ -150,7 +150,7 @@
           for(int i=1;i<=n;i++){
               for(int j=m;j>=v[i];j--){
                   f[i][j]=f[i-1][j];
-                  else f[i][j]=max(f[i-1][j],f[i-1][j-v[i]+w[i]);
+                  if(j>=v[i]) f[i][j]=max(f[i-1][j],f[i-1][j-v[i]+w[i]);
               }
           }
           cout<<f[n][m];

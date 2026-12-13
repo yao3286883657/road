@@ -1,7 +1,7 @@
 首先是全排列的模板:
 int n,a[15];
 bool vis[15];
-void(int dep){
+void dfs(int dep){
   if(dep==n+1)
         for(int i=1;i<=n;i++)cout<<a[i];
   return ;
@@ -51,7 +51,7 @@ void dfs(int dep,int start){
         cout<<'\n';
         return ;
     }
-    for(int i=1;i<=n;i++){
+    for(int i=start;i<=n;i++){
         a[dep]=i;
         dfs(dep+1,i+1);                     //这里同上，i本身就会去判断一个数是否重复使用，因为下一个i是由上一个i+1得到的
       }
